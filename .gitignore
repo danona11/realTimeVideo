@@ -26,8 +26,8 @@ profile.cov
 go.work
 go.work.sum
 
-# frontend.env
-# backend/.env
+frontend/.env
+backend/config.yaml
 
 #logs
 logs
