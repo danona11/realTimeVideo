@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { Typography } from "@mui/material";
 import { Button } from "@mui/material";
-import DebouncedTextField from "../../components/DebouncedTextField"
-import { useAppDispatch } from "../../Redux/ReduxHooks";
-import { openSnackBar } from "../../Redux/ReduxPopupSlice";
+import DebouncedTextField from "../components/DebouncedTextField"
+import { useAppDispatch } from "../redux/ReduxHooks";
+import { openSnackBar } from "../redux/ReduxPopupSlice";
 
 
 export default function SignUpPage() {
