@@ -9,7 +9,7 @@ import (
 )
 
 // A global pointer to the data base, all the functions can use:
-var db *gorm.DB
+var DBptr *gorm.DB
 
 func ConnectToDB() {
 
@@ -24,7 +24,7 @@ func ConnectToDB() {
 
 	var err error
 
-	db, err = gorm.Open( postgres.Open(DSN), &gorm.Config{})
+	DBptr, err = gorm.Open( postgres.Open(DSN), &gorm.Config{})
 	if err != nil {
 		log.Fatalf("the connection to the DB hasn't worked")
 	}

@@ -1,0 +1,10 @@
+token_name : "Authorization"
+token_max_age : 1800
+
+# data base vars:
+secret : "blah" 
+host : "blahblah"
+user : "blahblahblah"  
+password : "blahblahblahblah"
+dbname : "blahblahblahblahblah"
+port : blahx8
