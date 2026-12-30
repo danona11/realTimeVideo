@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"realTimeVideo/backend/initializers"
 	"realTimeVideo/backend/models"
+	"realTimeVideo/backend/initializers"
 	"net/http"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
@@ -15,7 +15,7 @@ import (
 
 func SignUpUser(ctx *gin.Context) {
 
-	var userDetails models.UsersModel
+	var userDetails models.Users
 
 	err := ctx.Bind(&userDetails)
 	if err != nil { //couldnt bind into userDetails
@@ -36,7 +36,7 @@ func SignUpUser(ctx *gin.Context) {
 		return
 	}
 
-	newUser := models.UsersModel{
+	newUser := models.Users{
 		UserName: userDetails.UserName,
 		Password: string(hash),
 		Permissions: false,
@@ -63,7 +63,7 @@ func SignInUser(ctx *gin.Context) {
 		return
 	}
 
-	var login_user models.UsersModel
+	var login_user models.Users
 
 	//select * from users where user_name = login_input.user_name , First - will stop searching when found 1
 	found := initializers.DBptr.First(&login_user, "user_name = ?", login_input.UserName)
@@ -111,4 +111,23 @@ func LogoutUser(ctx *gin.Context) {
 	ctx.SetCookie( "Authorization" , "" , -1 , "/" , "localhost" , false , true)//the cookie has max age of -1 so the browser will automaticly delete it.
 	ctx.JSON(http.StatusOK, gin.H{"msg":"user logged out and cookie deleted"} )
 
+}
+
+//validate the user is who he is:
+func ValidateUser(ctx *gin.Context) {
+	
+	// get the userData from the local memmory of the router
+	userData, exists := ctx.Get("user")
+	if exists != true {
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "user dosn't have authintication"})
+		return
+	}
+
+	//from gin user type to DB user type:
+	user := userData.(models.Users)
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"UserName":    user.UserName,
+		"Permissions": user.Permissions,
+	})
 }

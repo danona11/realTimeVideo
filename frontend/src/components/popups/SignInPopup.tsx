@@ -22,7 +22,7 @@ export default function SignInPopup(){
 
     const handleSignIn = async (e: FormEvent<HTMLFormElement>) => {
             
-        e.preventDefault();     //the page wont refresh when pressing SignIn
+        e.preventDefault()       //the page wont refresh when pressing SignIn
         
         try{    
             const responce = await fetch( `${import.meta.env.VITE_API_URL}/SignIn`,{
@@ -41,43 +41,44 @@ export default function SignInPopup(){
             const data = await responce.json()  //SignIn controller sends a json with username and permissions
 
             if (responce.ok) {  //authorized user
+
                 dispatch( setUser({ userName: data.user.UserName , permissions: data.user.Permissions }) ) 
-                dispatch(closeSignInPopup())
+                dispatch( closeSignInPopup() )
 
                 setUserName("")  //clear the input fields for next time the popup opens
                 setPassword("")
             }
 
             else{
-                console.log('invalid username or password');
+                console.log('invalid username or password')
             }               
         }
         
         catch(error){
-            console.error("network error", error);
+            console.error("network error", error)
         }
     }
 
-    //in case the user can't SignIn - exit to SignIn page
+    //in case the user can't SignIn - exit to signUp page
     const cantSignIn = () => {
 
         dispatch( clearUser() )
 
         dispatch(closeSignInPopup())// Closes the popup
 
-        nav('/SignIn')
+        nav('/signUp')
     }
 
     return (   
         <Dialog
             open={ SignInPopupOpen } 
             onClose={ (reason) => { if(reason === 'backdropClick' || reason === 'escapeKeyDown') return }}    //closing the popup through pressing outside it or pressing esc wont close the popup(onclose(return))
-            aria-labelledby="SignIn-diaSignItitle"
-            aria-describedby="SignIn-diaSignIdescription"
+            aria-labelledby="SignIn-dialogtitle"
+            aria-describedby="SignIn-dialogdescription"
             maxWidth='xs'
         >
             
-            <DialogTitle id="SignIn-diaSignItitle">
+            <DialogTitle id="SignIn-dialogtitle">
                 token expired - confirm user
             </DialogTitle>
 
@@ -102,11 +103,11 @@ export default function SignInPopup(){
                 <DialogActions sx={{ justifyContent:'space-between'}}> 
                     
                     <Button onClick={cantSignIn} color="error">
-                        can't SignIin: SignIout
+                        can't Sign In → Sign out
                     </Button>
 
                     <Button type="submit" variant="contained">
-                        SignIin
+                        Sign In ✔️
                     </Button>
         
                 </DialogActions>

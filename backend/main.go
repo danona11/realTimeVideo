@@ -1,16 +1,18 @@
 package main
 
 import (
+	"fmt"
 	"realTimeVideo/backend/initializers"
 	// "realTimeVideo/backend/middleware"
 	"realTimeVideo/backend/controllers"
+
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
+	"github.com/spf13/viper"
 )
 
 func init() {
 	initializers.InitYaml()
-	initializers.LoadEnvVars()
 	initializers.ConnectToDB()
 	initializers.Migrate()
 }
@@ -22,19 +24,22 @@ func main() {
 
 	//CORS:
 	router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:5173" ,"http://localhost:5174"}, 
-		AllowMethods:     []string{"POST", "GET", "PUT", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
-		ExposeHeaders:    []string{"Content-Length"},
-		AllowCredentials: true,
+		AllowOrigins:     viper.GetStringSlice("frontend.possible_api_call_url"), 
+		AllowMethods:     viper.GetStringSlice("frontend.possible_api_call_methods"),
+		AllowHeaders:     viper.GetStringSlice("frontend.possible_api_call_headers"),
+		ExposeHeaders:    viper.GetStringSlice("frontend.possible_api_call_expose_headers"),
+		AllowCredentials: viper.GetBool("frontend.allow_credentials"),
 	}))
 
 //publicRoutes - no need for authentication, so no need for the requireAuth middleware:
 	publicRoutes := router.Group("/")
-	publicRoutes.POST("/signUp", controllers.SignUpUser)
-	publicRoutes.POST("/signIn", controllers.SignInUser)
+	publicRoutes.POST("/sign-up", controllers.SignUpUser)
+	publicRoutes.POST("/sign-in", controllers.SignInUser)
 
+	backend_url := viper.GetString("backend.url")
+	backend_port := viper.GetString("backend.port")
+	backend_full_url := fmt.Sprintf( "%v:%v" , backend_url , backend_port )
 
 	//start the app:
-	router.Run("localhost:8080")
+	router.Run(backend_full_url)
 }

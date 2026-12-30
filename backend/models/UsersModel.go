@@ -4,7 +4,7 @@ import (
 	"time"
 )
 
-type UsersModel struct {
+type Users struct {
 	UserID      		uint   	`gorm:"primaryKey;column:user_id;autoIncrement"`
 	UserName    		string 	`gorm:"column:user_name" json:"UserName"` 
 	Password    		string 	`gorm:"column:password" json:"Password"`

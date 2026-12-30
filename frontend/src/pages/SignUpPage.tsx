@@ -9,9 +9,8 @@ import { openSnackBar } from "../redux/ReduxPopupSlice";
 
 export default function SignUpPage() {
 
-    const [userName, setUserName] = useState("");        
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [userName, setUserName] = useState("")        
+    const [password, setPassword] = useState("")
 
 
 //Link will send the client straight to the next page, without waiting for the responce of the BE
@@ -25,14 +24,13 @@ export default function SignUpPage() {
         e.preventDefault();     //the page wont refresh when pressing login
         
         // sending the data to the BackEnd in json :
-        try{            
-            const response = await fetch( `${import.meta.env.VITE_API_URL}/signup`, 
+        try{
+            const response = await fetch( `${import.meta.env.VITE_API_URL}/sign-up`, 
                 {
                     method: "POST" ,
                     headers: { "Content-Type" : "application/json"},
                     body: JSON.stringify(
                         {
-                            Email: email,
                             Password: password, 
                             UserName: userName
                         }
@@ -67,7 +65,7 @@ export default function SignUpPage() {
 
     return (    
         <form className="signup-page" onSubmit={handleSignUp} style= {{maxWidth: '400px', margin: '0 auto', padding: '20px' , textAlign: 'center'}}>
-            <Typography variant="h2" align="center">Kits page</Typography>
+
             <Typography variant="h5" align="center">Sign-Up</Typography>
             
             <br/>
@@ -78,12 +76,6 @@ export default function SignUpPage() {
                 setValue={setUserName}
             />
             
-            <DebouncedTextField 
-                label="email:"
-                type="text"
-                setValue={setEmail}
-            />
-
             <DebouncedTextField 
                 label="password:"
                 type="password"

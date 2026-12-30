@@ -75,11 +75,11 @@ export default function SignInPage() {
     }
 
     return (                
-        <form className="SignIn-page" onSubmit={handleSignIn} style= {{maxWidth: '400px', margin: '0 auto', padding: '20px' , textAlign: 'center'}}>
+        <form className="Sign-In-page" onSubmit={handleSignIn} style= {{maxWidth: '400px', margin: '0 auto', padding: '20px' , textAlign: 'center' , marginTop: '40px'}}>
             
-            <Typography variant="h2" align="center">Kits page</Typography>
-            <Typography variant="h5" align="center">SignIIn</Typography>
-            
+            <Typography variant="h3" align="center">Sign-In</Typography>
+            <br/><br/>
+
             <DebouncedTextField 
                 label="user name:"
                 type="text"
@@ -92,21 +92,20 @@ export default function SignInPage() {
                 setValue={setPassword}
             />
 
-            <br/>
-            <br/>
+            <br/><br/><br/>
 
             <Button type="submit" variant="contained">
-                SignIin
+                Sign-In
             </Button>
 
-            <br/>
-            <br/>
+            <br/><br/>
 
-            <Typography variant="body1" align="center">Don't have An Account?</Typography>
+            <Typography variant="body1" align="center">Don't have An Account?</Typography>  
+            <br/>
             <Button onClick={()=>nav("/signup")} variant="contained">
-                sign-up
+                Sign-Up
             </Button>
         </form>
 
-    );
+    )
 }
